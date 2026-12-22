@@ -3,7 +3,7 @@
 import uuid
 from datetime import date, datetime, timedelta
 from decimal import Decimal
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, cast
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -248,7 +248,7 @@ def list_participations(
         ParticipationOut(
             id=p.id,
             kind=p.kind,
-            beneficiary_id=p.broker_id or p.land_owner_id,
+            beneficiary_id=cast(uuid.UUID, p.broker_id or p.land_owner_id),  # um dos dois sempre existe
             beneficiary_name=name,
             contract_id=p.contract_id,
             contract_number=number,
