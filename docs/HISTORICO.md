@@ -89,6 +89,8 @@ Ordem cronológica. Os detalhes técnicos de cada parte estão nos documentos de
 - Testes: 323 na API (pytest, com PostgreSQL real e RLS) e 28 na web (Vitest). CI: api, web, infra e drill.
 
 ## Pendências (em ordem sugerida)
+> Plano com datas e responsáveis: [CRONOGRAMA_PRODUCAO.md](CRONOGRAMA_PRODUCAO.md).
+>
 > Monitor, e-mail e cópia externa dos backups: passo a passo único em [ROTEIRO_SERVIDOR.md](ROTEIRO_SERVIDOR.md).
 
 1. **Loteadoras:** ligar a conta Asaas de produção de cada empresa (Configurações → Recebimentos) e cadastrar o CNPJ
