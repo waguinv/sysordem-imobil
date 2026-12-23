@@ -78,6 +78,11 @@ class Settings(BaseSettings):
     esign_sandbox_enabled: bool | None = None
     esign_http_timeout_seconds: float = 20.0
 
+    # Cadastro de empresas pelo site. Vazio = fechado em produção e aberto nos demais ambientes. Fechado, só
+    # entra quem tiver o código de convite; sem código configurado, ninguém se cadastra.
+    signup_open: bool | None = None
+    signup_invite_code: str | None = Field(default=None, min_length=16)
+
     # Site público (Fase 5a): limite do formulário de contato (por empresa e por contato)
     public_leads_per_tenant_per_hour: int = 60
     public_leads_per_contact_per_hour: int = 3
@@ -138,6 +143,15 @@ class Settings(BaseSettings):
         if str(v).upper().startswith("CHANGE_ME"):
             raise ValueError("Configuração do Documenso ainda está com o valor de exemplo")
         return str(v).strip()
+
+    @field_validator("signup_open", "signup_invite_code", mode="before")
+    @classmethod
+    def _blank_signup(cls, v: object) -> object:
+        return (v.strip() or None) if isinstance(v, str) else v  # vazio (docker compose) = não configurado
+
+    @property
+    def signup_is_open(self) -> bool:
+        return not self.is_production if self.signup_open is None else self.signup_open
 
     @field_validator("ops_token", "client_ip_secret", mode="before")
     @classmethod

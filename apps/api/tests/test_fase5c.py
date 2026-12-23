@@ -526,3 +526,39 @@ def test_status_endpoint_is_read_only_and_switch_tenant_works_when_suspended(cli
         == 200
     )
     assert _dev(client, nova).status_code == 402
+
+
+def test_signup_closed_requires_invite_code(client, world, monkeypatch, owner_engine):
+    from app.core.config import get_settings
+
+    s = get_settings()
+    code = "convite-de-teste-0001"
+    assert client.get(f"{API}/public/signup").json() == {"open": True}
+    monkeypatch.setattr(s, "signup_open", False)
+    assert client.get(f"{API}/public/signup").json() == {"open": False}
+    # fechado e sem código configurado: ninguém entra, nem mandando um código qualquer
+    assert _signup(client).status_code == 403
+    assert _signup(client, invite_code=code).status_code == 403
+    monkeypatch.setattr(s, "signup_invite_code", code)
+    for wrong in (None, "", "outro-codigo-qualquer", code + "x"):
+        r = _signup(client, invite_code=wrong)
+        assert r.status_code == 403 and "convite" in r.json()["detail"]
+    with owner_engine.begin() as c:
+        assert c.execute(text("SELECT count(*) FROM tenants WHERE slug = 'loteadora-nova'")).scalar() == 0
+    assert _signup(client, invite_code=code).status_code == 201
+
+
+def test_signup_is_closed_by_default_only_in_production(monkeypatch):
+    from app.core.config import Settings
+
+    monkeypatch.setenv("SIGNUP_OPEN", "")  # como o docker compose entrega a variável não preenchida
+    monkeypatch.setenv("SIGNUP_INVITE_CODE", "")
+    s = Settings()  # type: ignore[call-arg]
+    assert s.signup_is_open is True and s.signup_invite_code is None
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.setenv("JWT_SECRET", "p" * 64)
+    monkeypatch.setenv("CORS_ORIGINS", '["https://app.exemplo.com.br"]')
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://imobil_app:forte@db:5432/imobil")
+    assert Settings().signup_is_open is False  # type: ignore[call-arg]
+    monkeypatch.setenv("SIGNUP_OPEN", "true")
+    assert Settings().signup_is_open is True  # type: ignore[call-arg]

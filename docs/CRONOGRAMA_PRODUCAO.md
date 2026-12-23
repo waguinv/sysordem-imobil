@@ -8,14 +8,19 @@ terceiros atrasar, as etapas seguintes andam junto.
 - **12/01/2027 (terça): piloto**, com uma loteadora de confiança.
 - **15/02/2027 (segunda): abertura ao público.**
 
+**Decisões do responsável (22/12/2026)**
+- O cadastro público fica fechado até a abertura. Empresa convidada entra com um código de convite.
+- Nesta fase, a cópia externa dos backups fica no computador do responsável, sem serviço pago. Quando a aplicação
+  começar a ser vendida, analisar VPS própria e backup externo próprio, com os custos.
+- Já existe uma loteadora candidata ao piloto. Antes dela, terminar a ferramenta e fazer os ajustes.
+
 ## Etapa 1: Servidor e e-mail (22 a 30/12)
 | Meta | Tarefa | Quem |
 |---|---|---|
-| 23/12 | Decidir se o cadastro público fica fechado até a abertura (recomendado: fechar) | Responsável |
 | 23/12 | Gerar a chave SMTP no Brevo (o domínio já está autenticado lá) | Responsável |
-| 23/12 | Criar o bucket e a credencial para a cópia externa dos backups (ROTEIRO_SERVIDOR.md, parte 3) | Responsável |
+| 23/12 | Autorizar a cópia diária automática dos backups para o computador do responsável | Responsável |
 | 28/12 | Ligar o e-mail em staging e produção e testar "esqueci minha senha" e convite | Claude |
-| 28/12 | Ligar a cópia externa dos backups e conferir | Claude |
+| 28/12 | Ligar a cópia diária automática e conferir (em 22/12 foi trazida à mão e a chave abriu o backup) | Claude |
 | 29/12 | Liberar espaço em disco no servidor (compartilhado: exige autorização) | Claude |
 | 30/12 | Restaurar um backup da produção num banco separado e conferir | Claude |
 | 30/12 | Pedir orçamento: advogado, contador e pentest | Responsável |
@@ -23,9 +28,10 @@ terceiros atrasar, as etapas seguintes andam junto.
 ## Etapa 2: Ajustes no sistema (28/12 a 08/01)
 | Meta | Tarefa | Quem |
 |---|---|---|
-| 30/12 | Fechar o cadastro público, se decidido | Claude |
+| 23/12 | Fechar o cadastro público na produção (código pronto; falta publicar a versão) | Claude, com aprovação |
 | 30/12 | Páginas de termos de uso e política de privacidade (rascunho para o advogado) | Claude |
 | 05/01 | Aviso de versão no sistema (`/versao.json`) | Claude |
+| 07/01 | Trocar o endereço do botão Suporte, que hoje é só um exemplo | Claude |
 | 07/01 | Código em cada tela e suporte ligado à Central SysOrdem (a sigla de 3 letras é do responsável) | Claude |
 | 08/01 | Revisar a autorrevisão de segurança: baixar o que já foi resolvido e tratar o que sobrou | Claude |
 
@@ -59,7 +65,8 @@ entra depois, porque o servidor compartilhado está com pouca memória livre e o
 
 ## Lista para iniciar o piloto
 - [ ] E-mail funcionando na produção
-- [ ] Backup copiado para fora do servidor todo dia e restauração testada
+- [ ] Backup copiado todo dia para o computador do responsável e restauração testada
+- [ ] Análise de VPS e backup próprios feita, com os custos
 - [ ] Cadastro público fechado, ou termos e privacidade publicados
 - [ ] Ensaio geral sem erro que impeça o uso
 - [ ] Regras de multa, juros, comissão e distrato aprovadas para a loteadora piloto

@@ -21,11 +21,17 @@ function slugify(s: string): string {
     .slice(0, 40);
 }
 
-export function SignupForm({ plans }: { plans: PlanInfo[] }) {
+export function SignupForm({ plans, needsInvite }: { plans: PlanInfo[]; needsInvite: boolean }) {
   const [state, action, pending] = useActionState<SignupState, FormData>(signupAction, {});
   const v = state.values ?? {};
   return (
     <form action={action} className="space-y-4">
+      {needsInvite && (
+        <div className="space-y-2">
+          <Label htmlFor="invite_code">Código de convite</Label>
+          <Input id="invite_code" name="invite_code" required maxLength={200} autoComplete="off" />
+        </div>
+      )}
       <fieldset className="space-y-2">
         <legend className="text-sm font-medium">Plano (14 dias grátis, sem cartão)</legend>
         <div className="grid gap-2">
