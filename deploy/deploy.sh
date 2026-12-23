@@ -9,7 +9,9 @@ set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 
 STATE=.deploy
-mkdir -p "$STATE"
+# versao.json que o web publica (montado só para leitura no container)
+mkdir -p "$STATE/web"
+chmod 755 "$STATE" "$STATE/web"
 ROLLBACK=0
 if [ "${1:-}" = "--rollback" ]; then
   ROLLBACK=1
@@ -67,6 +69,8 @@ if healthy; then
     echo "$TAG" > "$STATE/current_tag"
   fi
   echo "$(date -u +%FT%TZ) $TAG ok$MODE" >> "$STATE/history.log"
+  # só depois de a versão nova responder; falha aqui não derruba um deploy que deu certo
+  python3 deploy/gerar_versao.py "$TAG" "$STATE/web/versao.json" "$CURRENT" || log "aviso: versao.json não atualizado"
   log "ok: $TAG no ar"
   docker image prune -f >/dev/null || true
   exit 0

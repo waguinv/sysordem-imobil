@@ -33,3 +33,6 @@ services:
     logging: *logs
     ports: !override
       - "127.0.0.1:${WEB_HOST_PORT:?defina WEB_HOST_PORT}:3000"
+    volumes:
+      # versão no ar e o que mudou (gravado pelo deploy.sh, publicado em /versao.json)
+      - ./.deploy/web:/app/versao:ro

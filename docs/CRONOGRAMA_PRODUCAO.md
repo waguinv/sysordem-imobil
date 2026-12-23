@@ -20,7 +20,7 @@ terceiros atrasar, as etapas seguintes andam junto.
 | 23/12 | Gerar a chave SMTP no Brevo (o domínio já está autenticado lá) | Responsável |
 | 28/12 | Ligar o e-mail em staging e produção e testar "esqueci minha senha" e convite | Claude |
 | **Feito em 22/12** | Cópia diária automática dos backups para o computador do responsável (08:15), testada pelo agendador | Claude |
-| 29/12 | Liberar espaço em disco no servidor (compartilhado: exige autorização) | Claude |
+| **Feito em 22/12** | Espaço em disco liberado no servidor: de 81% para 53% | Claude |
 | 30/12 | Restaurar um backup da produção num banco separado e conferir | Claude |
 | 30/12 | Pedir orçamento: advogado, contador e pentest | Responsável |
 
@@ -28,9 +28,9 @@ terceiros atrasar, as etapas seguintes andam junto.
 | Meta | Tarefa | Quem |
 |---|---|---|
 | **Feito em 22/12** | Cadastro público fechado na produção (`sha-ce5790b`), só com código de convite | Claude |
-| 30/12 | Páginas de termos de uso e política de privacidade: rascunho pronto, falta publicar (TEXTOS_JURIDICOS.md) | Claude |
+| **Feito em 22/12** | Rascunho dos termos de uso e da política de privacidade no ar (TEXTOS_JURIDICOS.md) | Claude |
 | 05/01 | Informar razão social, CNPJ, cidade, contato e prazos de guarda dos dados | Responsável |
-| 05/01 | Aviso de versão no sistema (`/versao.json`) | Claude |
+| 05/01 | Aviso de versão no sistema (`/versao.json`): pronto, falta publicar | Claude |
 | 07/01 | Trocar o endereço do botão Suporte, que hoje é só um exemplo | Claude |
 | 07/01 | Código em cada tela e suporte ligado à Central SysOrdem (a sigla de 3 letras é do responsável) | Claude |
 | 08/01 | Revisar a autorrevisão de segurança: baixar o que já foi resolvido e tratar o que sobrou | Claude |

@@ -143,6 +143,14 @@ Em cada environment:
 - Se mesmo assim for preciso voltar o schema: `alembic downgrade <revisão>` (testado no CI) **ou** restaurar o backup
   `pre-deploy-<tag>` (`deploy/restore.sh`, que por padrão restaura num banco novo para conferência antes de trocar).
 
+## Aviso de versão
+Depois que a versão nova responde, o `deploy.sh` grava `.deploy/web/versao.json` (`deploy/gerar_versao.py`), que o site
+publica em `/versao.json`. Quem usa o sistema vê o que mudou até clicar em **Entendi**, e quem está com a tela aberta
+recebe **Atualizar agora** (conferência a cada 5 minutos e ao voltar para a tela).
+- A lista vem dos títulos de commit `feat:` e `fix:`. **Escreva-os para o usuário ler.** `docs:`, `ci:`, `deploy:`,
+  `test:` e semelhantes não aparecem; se só houver desses, sai "Melhorias internas".
+- Se o deploy falhar e voltar sozinho, o aviso não muda.
+
 ## Backups
 `deploy/backup.sh` — `pg_dump -Fc` criptografado (AES-256, chave em arquivo) + sha256 e retenção local
 `BACKUP_KEEP_DAYS` (14). Agende diariamente (cron do servidor), por exemplo
