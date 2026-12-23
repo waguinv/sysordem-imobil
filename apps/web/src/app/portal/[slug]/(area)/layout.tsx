@@ -41,7 +41,10 @@ export default async function PortalAreaLayout({
       </header>
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">{children}</main>
       <footer className="text-muted-foreground border-t py-4 text-center text-xs">
-        Dúvidas sobre valores ou contrato? Fale com {me.company_name}.
+        Dúvidas sobre valores ou contrato? Fale com {me.company_name}.{" "}
+        <Link href="/privacidade" target="_blank" className="underline">
+          Política de privacidade
+        </Link>
       </footer>
     </div>
   );

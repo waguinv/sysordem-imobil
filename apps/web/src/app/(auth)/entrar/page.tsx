@@ -38,6 +38,15 @@ export default async function EntrarPage({
           Criar conta da empresa
         </Link>
       </p>
+      <p className="text-muted-foreground text-center text-xs">
+        <Link href="/termos" className="underline">
+          Termos de uso
+        </Link>{" "}
+        ·{" "}
+        <Link href="/privacidade" className="underline">
+          Política de privacidade
+        </Link>
+      </p>
     </div>
   );
 }
