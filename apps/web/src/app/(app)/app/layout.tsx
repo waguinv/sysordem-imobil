@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AvisoVersao } from "@/components/layout/aviso-versao";
 import { Sidebar } from "@/components/layout/sidebar";
 import { SubscriptionBanner } from "@/components/billing/subscription-banner";
 import { Topbar } from "@/components/layout/topbar";
@@ -19,6 +20,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           tenantName={me.tenant.name}
           permissions={me.permissions}
         />
+        <AvisoVersao />
         <SubscriptionBanner st={sub} canManage={can(me, "billing:view")} />
         {me.mfa_recommended && !me.mfa_enabled && (
           <div
