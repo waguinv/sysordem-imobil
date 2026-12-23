@@ -17,6 +17,7 @@ max_horas=26
 atrasado=0
 hc="$(sed -n 's/^HC_COPIA_URL=\(https:[^[:space:]]*\)[[:space:]]*$/\1/p' "$(dirname "$0")/../.env" 2>/dev/null | tail -1 || true)"
 
+# shellcheck disable=SC2329  # chamada pelo trap EXIT
 terminou() {
   status=$?
   if [ "$status" -eq 0 ]; then r=ok; else r="FALHA (código $status)"; fi
