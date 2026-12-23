@@ -28,7 +28,8 @@ terceiros atrasar, as etapas seguintes andam junto.
 | Meta | Tarefa | Quem |
 |---|---|---|
 | **Feito em 22/12** | Cadastro público fechado na produção (`sha-ce5790b`), só com código de convite | Claude |
-| 30/12 | Páginas de termos de uso e política de privacidade (rascunho para o advogado) | Claude |
+| 30/12 | Páginas de termos de uso e política de privacidade: rascunho pronto, falta publicar (TEXTOS_JURIDICOS.md) | Claude |
+| 05/01 | Informar razão social, CNPJ, cidade, contato e prazos de guarda dos dados | Responsável |
 | 05/01 | Aviso de versão no sistema (`/versao.json`) | Claude |
 | 07/01 | Trocar o endereço do botão Suporte, que hoje é só um exemplo | Claude |
 | 07/01 | Código em cada tela e suporte ligado à Central SysOrdem (a sigla de 3 letras é do responsável) | Claude |

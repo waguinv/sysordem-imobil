@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ActionForm, Field, selectClass } from "@/components/ui/action-form";
 import { Input } from "@/components/ui/primitives";
 import { submitLeadAction } from "@/lib/actions-fase5a";
@@ -59,7 +60,10 @@ export function LeadForm({
         <input type="checkbox" name="consent" required className="mt-0.5 size-4" />
         <span>
           Autorizo {siteName} a usar meus dados de contato para falar comigo sobre lotes e condições de compra
-          (LGPD).
+          (LGPD).{" "}
+          <Link href="/privacidade" target="_blank" className="underline">
+            Política de privacidade
+          </Link>
         </span>
       </label>
     </ActionForm>

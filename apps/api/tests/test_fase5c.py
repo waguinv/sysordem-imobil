@@ -562,3 +562,11 @@ def test_signup_is_closed_by_default_only_in_production(monkeypatch):
     assert Settings().signup_is_open is False  # type: ignore[call-arg]
     monkeypatch.setenv("SIGNUP_OPEN", "true")
     assert Settings().signup_is_open is True  # type: ignore[call-arg]
+
+
+def test_signup_records_accepted_terms_version(client, nova, owner_engine):
+    from app.core.legal import TERMS_VERSION
+
+    with owner_engine.begin() as c:
+        data = c.execute(text("SELECT data FROM audit_events WHERE action = 'tenant.signup'")).scalar_one()
+    assert data["terms_version"] == TERMS_VERSION and data["terms_accepted_at"]

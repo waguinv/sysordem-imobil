@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 
 /** Telas de acesso do portal do comprador (sem sessão). */
@@ -9,7 +10,10 @@ export default function PortalAccessLayout({ children }: { children: React.React
         {children}
       </div>
       <p className="text-muted-foreground mt-6 max-w-md text-center text-xs">
-        Portal do comprador. Seus dados são vistos só por você e pela empresa responsável pelo loteamento.
+        Portal do comprador. Seus dados são vistos só por você e pela empresa responsável pelo loteamento.{" "}
+        <Link href="/privacidade" target="_blank" className="underline">
+          Política de privacidade
+        </Link>
       </p>
     </main>
   );

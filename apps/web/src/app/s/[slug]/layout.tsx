@@ -56,6 +56,9 @@ export default async function PublicSiteLayout({
               </>
             )}
           </span>
+          <Link href="/privacidade" target="_blank" className="underline">
+            Política de privacidade
+          </Link>
           <span className="inline-flex items-center gap-1.5">
             <BrandSymbol className="h-4 w-auto" /> Feito com SysOrdem Imobil
           </span>

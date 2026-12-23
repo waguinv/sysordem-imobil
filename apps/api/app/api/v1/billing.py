@@ -22,6 +22,7 @@ from app.auth.rbac import Perm
 from app.core.client_ip import client_ip
 from app.core.config import get_settings
 from app.core.db import DB_DEPENDS, set_tenant
+from app.core.legal import TERMS_VERSION
 from app.core.security import create_access_token, hash_password
 from app.models import (
     Block,
@@ -227,6 +228,7 @@ def signup(body: SignupIn, db: Session = DB_DEPENDS, ip: str | None = Depends(cl
             "slug": slug,
             "plan": body.plan_code,
             "terms_accepted_at": datetime.now().astimezone().isoformat(),
+            "terms_version": TERMS_VERSION,
         },
     )
     s = get_settings()

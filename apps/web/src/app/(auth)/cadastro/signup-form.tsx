@@ -140,8 +140,22 @@ export function SignupForm({ plans, needsInvite }: { plans: PlanInfo[]; needsInv
         aria-hidden="true"
       />
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="accept_terms" required className="mt-1" /> Li e aceito os termos de uso e
-        a política de privacidade.
+        <input type="checkbox" name="accept_terms" required className="mt-1" />
+        <span>
+          Li e aceito os{" "}
+          <Link href="/termos" target="_blank" className="text-brand-institutional font-medium underline">
+            termos de uso
+          </Link>{" "}
+          e a{" "}
+          <Link
+            href="/privacidade"
+            target="_blank"
+            className="text-brand-institutional font-medium underline"
+          >
+            política de privacidade
+          </Link>
+          .
+        </span>
       </label>
       {state.error && (
         <p role="alert" className="text-destructive text-sm">
