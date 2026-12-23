@@ -1,5 +1,6 @@
 """Fase 5c: planos SaaS, cadastro self-service, assinatura, faturas, webhook e primeiros passos."""
 
+import hmac
 import logging
 import re
 import threading
@@ -124,6 +125,7 @@ class SignupIn(BaseModel):
     plan_code: str = Field(default="profissional", max_length=30)
     accept_terms: bool
     website: str | None = Field(default=None, max_length=200)  # campo-isca (robôs preenchem)
+    invite_code: str | None = Field(default=None, max_length=200)  # exigido com o cadastro fechado
 
 
 class SignupOut(BaseModel):
@@ -132,6 +134,25 @@ class SignupOut(BaseModel):
     expires_in: int
     tenant_slug: str
     trial_ends_at: date
+
+
+class SignupStatusOut(BaseModel):
+    open: bool
+
+
+@router.get("/public/signup", response_model=SignupStatusOut)
+def signup_status() -> SignupStatusOut:
+    """O site pergunta se deve pedir o código de convite."""
+    return SignupStatusOut(open=get_settings().signup_is_open)
+
+
+def _signup_permitted(code: str | None) -> bool:
+    s = get_settings()
+    if s.signup_is_open:
+        return True
+    if not s.signup_invite_code or not code:
+        return False
+    return hmac.compare_digest(code.strip().encode(), s.signup_invite_code.encode())
 
 
 @router.post("/signup", response_model=SignupOut, status_code=201)
@@ -143,6 +164,10 @@ def signup(body: SignupIn, db: Session = DB_DEPENDS, ip: str | None = Depends(cl
         )
     if body.website:
         raise HTTPException(status_code=400, detail="Não foi possível concluir o cadastro")
+    if not _signup_permitted(body.invite_code):
+        raise HTTPException(
+            status_code=403, detail="O cadastro está aberto só para convidados. Confira o código de convite."
+        )
     if not body.accept_terms:
         raise HTTPException(status_code=422, detail="Aceite os termos de uso e a política de privacidade")
     slug = body.slug.strip().lower()

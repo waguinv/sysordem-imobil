@@ -47,6 +47,7 @@ export async function signupAction(_p: SignupState, f: FormData): Promise<Signup
         password,
         accept_terms: f.get("accept_terms") === "on",
         website: str(f, "website") || null,
+        invite_code: str(f, "invite_code") || null,
       }),
       cache: "no-store",
     });

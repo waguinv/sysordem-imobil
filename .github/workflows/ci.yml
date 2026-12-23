@@ -45,7 +45,9 @@ jobs:
       - name: Migrations (ida e volta)
         run: python -m scripts.check_migrations
       - name: Vulnerabilidades conhecidas nas dependências
-        run: pip install pip-audit && pip-audit -r requirements.txt
+        # Exceção (22/12/2026, autorizada pelo responsável): CVE-2026-137940, pillow, ainda sem versão corrigida.
+        # Só atinge PIL.ImageMath, que nem o sistema nem o fpdf2 usam. REMOVER quando sair pillow > 13.0.0.
+        run: pip install pip-audit && pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
   web:
     runs-on: ubuntu-latest

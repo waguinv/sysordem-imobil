@@ -6,7 +6,12 @@ import { SignupForm } from "./signup-form";
 export const metadata: Metadata = { title: "Criar conta" };
 
 export default async function CadastroPage() {
-  const res = await fetch(`${API_URL}/api/v1/public/plans`, { cache: "no-store" });
+  const [res, status] = await Promise.all([
+    fetch(`${API_URL}/api/v1/public/plans`, { cache: "no-store" }),
+    fetch(`${API_URL}/api/v1/public/signup`, { cache: "no-store" }),
+  ]);
+  // sem resposta, trata como fechado: a API decide de qualquer jeito
+  const open = status.ok && ((await status.json()) as { open: boolean }).open;
   const plans = res.ok ? ((await res.json()) as PlanInfo[]) : [];
   return (
     <div className="space-y-6">
@@ -17,7 +22,12 @@ export default async function CadastroPage() {
           qualquer momento.
         </p>
       </div>
-      <SignupForm plans={plans} />
+      {!open && (
+        <p role="status" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          O cadastro está aberto só para empresas convidadas. Use o código que você recebeu da SysOrdem.
+        </p>
+      )}
+      <SignupForm plans={plans} needsInvite={!open} />
     </div>
   );
 }

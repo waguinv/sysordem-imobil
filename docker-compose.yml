@@ -49,6 +49,9 @@ services:
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
       # Monitoramento: token da rota interna /ops/status (deploy/monitor.sh)
       OPS_TOKEN: ${OPS_TOKEN:-}
+      # Cadastro de empresas: vazio = fechado em produção (só com o código de convite)
+      SIGNUP_OPEN: ${SIGNUP_OPEN:-}
+      SIGNUP_INVITE_CODE: ${SIGNUP_INVITE_CODE:-}
       # Limites por IP: o web assina o IP do visitante com este segredo (o mesmo nos dois serviços)
       CLIENT_IP_SECRET: ${CLIENT_IP_SECRET:-}
       # E-mail da API (redefinir senha, convite) — mesmas SMTP_* do Documenso
