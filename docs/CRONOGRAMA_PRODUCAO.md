@@ -18,9 +18,8 @@ terceiros atrasar, as etapas seguintes andam junto.
 | Meta | Tarefa | Quem |
 |---|---|---|
 | 23/12 | Gerar a chave SMTP no Brevo (o domínio já está autenticado lá) | Responsável |
-| 23/12 | Autorizar a cópia diária automática dos backups para o computador do responsável | Responsável |
 | 28/12 | Ligar o e-mail em staging e produção e testar "esqueci minha senha" e convite | Claude |
-| 28/12 | Ligar a cópia diária automática e conferir (em 22/12 foi trazida à mão e a chave abriu o backup) | Claude |
+| **Feito em 22/12** | Cópia diária automática dos backups para o computador do responsável (08:15), testada pelo agendador | Claude |
 | 29/12 | Liberar espaço em disco no servidor (compartilhado: exige autorização) | Claude |
 | 30/12 | Restaurar um backup da produção num banco separado e conferir | Claude |
 | 30/12 | Pedir orçamento: advogado, contador e pentest | Responsável |
@@ -28,7 +27,7 @@ terceiros atrasar, as etapas seguintes andam junto.
 ## Etapa 2: Ajustes no sistema (28/12 a 08/01)
 | Meta | Tarefa | Quem |
 |---|---|---|
-| 23/12 | Fechar o cadastro público na produção (código pronto; falta publicar a versão) | Claude, com aprovação |
+| **Feito em 22/12** | Cadastro público fechado na produção (`sha-ce5790b`), só com código de convite | Claude |
 | 30/12 | Páginas de termos de uso e política de privacidade (rascunho para o advogado) | Claude |
 | 05/01 | Aviso de versão no sistema (`/versao.json`) | Claude |
 | 07/01 | Trocar o endereço do botão Suporte, que hoje é só um exemplo | Claude |
