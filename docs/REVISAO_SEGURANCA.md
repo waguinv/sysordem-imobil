@@ -84,6 +84,10 @@ Conclusões:
 9. CSP de estilos com `'unsafe-inline'` (atributos `style` do mapa).
 10. `FORWARDED_ALLOW_IPS="*"` no deploy depende de a API não ter porta pública (garantido pelo compose de deploy).
 
+**Exceções na auditoria de dependências**
+- CVE-2026-137940 (`pillow` 13.0.0, sem versão corrigida em 22/12/2026): só atinge `PIL.ImageMath`, que nem o sistema nem
+  o gerador de PDF usam. Retirar a exceção do `ci.yml` quando sair a correção.
+
 ## 5. Revisão profissional (pendente — fora do alcance do código)
 Antes de colocar dados reais:
 - **Pentest externo** (caixa cinza) no staging, com foco em: isolamento entre empresas (troca de ids em todas as
