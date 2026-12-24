@@ -1,3 +1,4 @@
+import { emDias } from "@/lib/datas";
 import { HandCoins } from "lucide-react";
 import Link from "next/link";
 import { TermsFields } from "@/components/contracts/terms-fields";
@@ -15,12 +16,6 @@ import { createProposalAction } from "@/lib/actions-fase2c";
 import { brl, dateBR, discountLabel, PROPOSAL_STATUS } from "@/lib/format";
 import { api, can, type Me } from "@/lib/session";
 import type { Broker, ContractPolicy, Customer, LotDetail, Proposal } from "@/lib/types";
-
-function inDays(n: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return d.toISOString().slice(0, 10);
-}
 
 /** Propostas do lote: as abertas (negociação em andamento) e o formulário de nova proposta. */
 export async function ProposalPanel({ lot, me }: { lot: LotDetail; me: Me }) {
@@ -113,7 +108,7 @@ export async function ProposalPanel({ lot, me }: { lot: LotDetail; me: Me }) {
                     </Field>
                   )}
                   <Field label="Válida até" htmlFor="valid_until">
-                    <Input id="valid_until" name="valid_until" type="date" defaultValue={inDays(7)} />
+                    <Input id="valid_until" name="valid_until" type="date" defaultValue={emDias(7)} />
                   </Field>
                 </div>
                 <TermsFields totalHint={brl(lot.price)} policy={policy} compact />

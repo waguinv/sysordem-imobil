@@ -10,5 +10,10 @@ from zoneinfo import ZoneInfo
 from app.core.config import get_settings
 
 
+def business_date(moment: datetime) -> date:
+    """Dia civil de um instante gravado em UTC."""
+    return moment.astimezone(ZoneInfo(get_settings().business_timezone)).date()
+
+
 def business_today() -> date:
     return datetime.now(ZoneInfo(get_settings().business_timezone)).date()

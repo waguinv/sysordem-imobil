@@ -1,3 +1,4 @@
+import { diaBR } from "@/lib/datas";
 /* Tipos e rótulos da assinatura SaaS (Fase 5c) — espelham a API. */
 
 export type PlanInfo = {
@@ -83,6 +84,7 @@ export function dayBefore(iso: string): string {
 export function daysUntil(iso: string, now: Date = new Date()): number {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   const target = Date.UTC(y!, m! - 1, d!);
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const [ty, tm, td] = diaBR(now).split("-").map(Number);
+  const today = Date.UTC(ty!, tm! - 1, td!);
   return Math.round((target - today) / 86_400_000);
 }
