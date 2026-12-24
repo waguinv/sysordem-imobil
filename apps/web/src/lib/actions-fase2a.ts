@@ -37,6 +37,26 @@ export async function createCustomerAction(_p: FormState, f: FormData): Promise<
   );
 }
 
+export async function updateCustomerAction(id: string, _p: FormState, f: FormData): Promise<FormState> {
+  return run(
+    () =>
+      api(`/customers/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          name: str(f, "name"),
+          document: opt(f, "document"),
+          email: opt(f, "email"),
+          phone: opt(f, "phone"),
+          city: opt(f, "city"),
+          state: opt(f, "state"),
+          reason: str(f, "reason"),
+        }),
+      }),
+    "Cadastro atualizado",
+    ["/app/compradores"],
+  );
+}
+
 export async function createBrokerAction(_p: FormState, f: FormData): Promise<FormState> {
   return run(
     () =>

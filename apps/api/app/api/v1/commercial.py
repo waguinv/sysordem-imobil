@@ -15,6 +15,7 @@ from app.auth.deps import AuthContext, require
 from app.auth.rbac import Perm
 from app.auth.scope import Scope, check_customer, customer_visible, resolve_broker, scope_for
 from app.core.config import get_settings
+from app.core.documents import normalize_document
 from app.models import Block, Broker, Customer, Development, Lot, Membership, Reservation
 from app.services import audit
 from app.services import reservations as svc
@@ -22,15 +23,6 @@ from app.services import reservations as svc
 router = APIRouter(tags=["comercial"])
 
 Name = Annotated[str, Field(min_length=2, max_length=160)]
-
-
-def _digits_doc(v: str | None) -> str | None:
-    if v is None or not v.strip():
-        return None
-    d = re.sub(r"\D", "", v)
-    if len(d) not in (11, 14):
-        raise ValueError("CPF (11 dígitos) ou CNPJ (14 dígitos)")
-    return d
 
 
 # ─────────────────────────── DTOs ───────────────────────────
@@ -46,7 +38,7 @@ class CustomerIn(BaseModel):
     notes: str | None = Field(default=None, max_length=2000)
     broker_id: uuid.UUID | None = None  # corretor responsável (para o corretor, é sempre ele mesmo)
 
-    _doc = field_validator("document")(classmethod(lambda cls, v: _digits_doc(v)))
+    _doc = field_validator("document")(classmethod(lambda cls, v: normalize_document(v)))
 
     @field_validator("state")
     @classmethod
@@ -56,6 +48,7 @@ class CustomerIn(BaseModel):
 
 class CustomerUpdate(BaseModel):
     name: Name | None = None
+    document: str | None = Field(default=None, max_length=20)
     email: EmailStr | None = None
     phone: str | None = Field(default=None, max_length=30)
     city: str | None = Field(default=None, max_length=120)
@@ -63,6 +56,8 @@ class CustomerUpdate(BaseModel):
     notes: str | None = Field(default=None, max_length=2000)
     broker_id: uuid.UUID | None = None  # só perfis com visão da empresa trocam o responsável
     reason: str = Field(min_length=3, max_length=500)
+
+    _doc = field_validator("document")(classmethod(lambda cls, v: normalize_document(v)))
 
 
 class CustomerOut(BaseModel):
@@ -88,7 +83,7 @@ class BrokerIn(BaseModel):
     user_id: uuid.UUID | None = None  # usuário da equipe que acessa o sistema como este corretor
     commission_pct: Annotated[Decimal, Field(ge=0, le=100, decimal_places=2)] | None = None  # None = padrão
 
-    _doc = field_validator("document")(classmethod(lambda cls, v: _digits_doc(v)))
+    _doc = field_validator("document")(classmethod(lambda cls, v: normalize_document(v)))
 
 
 class BrokerUpdate(BaseModel):
@@ -307,8 +302,21 @@ def update_customer(
     if c is None:
         raise _404("Comprador")
     changes = body.model_dump(exclude_unset=True, exclude={"reason"})
+    if "name" in changes and changes["name"] is None:
+        raise HTTPException(status_code=422, detail="Informe o nome do comprador")
+    if changes.get("document") and ctx.db.scalar(
+        select(Customer.id).where(
+            Customer.tenant_id == ctx.tenant_id,
+            Customer.document == changes["document"],
+            Customer.id != customer_id,
+        )
+    ):
+        raise HTTPException(status_code=409, detail="Já existe comprador com este CPF/CNPJ")
+    # só o que mudou de verdade (a tela manda o cadastro inteiro)
+    changes = {k: (v.upper() if k == "state" and v else v) for k, v in changes.items()}
+    changes = {k: v for k, v in changes.items() if getattr(c, k) != v}
     for k, v in changes.items():
-        setattr(c, k, v.upper() if k == "state" and v else v)
+        setattr(c, k, v)
     ctx.db.flush()
     audit.record(
         ctx.db,

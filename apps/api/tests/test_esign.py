@@ -445,6 +445,7 @@ def test_pdf_is_deterministic():
     from app.services.contract_pdf import ContractDoc, render
 
     d = ContractDoc(
+        company_document="11222333000181",
         company_name="Loteadora",
         number="C-1",
         version=1,

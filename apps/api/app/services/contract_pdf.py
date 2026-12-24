@@ -25,6 +25,7 @@ _AMORT = {"price": "Tabela Price (parcelas iguais)", "sac": "SAC (parcelas decre
 @dataclass(frozen=True)
 class ContractDoc:
     company_name: str
+    company_document: str | None
     number: str
     version: int
     customer_name: str
@@ -126,7 +127,8 @@ def render(d: ContractDoc) -> tuple[bytes, int]:
         pdf.multi_cell(0, 6, _latin1(value), new_x="LMARGIN", new_y="NEXT")
 
     section("Partes")
-    row("Vendedora", d.company_name)
+    company_doc = f" - CPF/CNPJ {_doc(d.company_document)}" if d.company_document else ""
+    row("Vendedora", d.company_name + company_doc)
     row("Comprador(a)", f"{d.customer_name} - CPF/CNPJ {_doc(d.customer_document)}")
     if d.broker_name:
         row("Corretor(a)", d.broker_name)

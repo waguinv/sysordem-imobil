@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ActionForm, Field, selectClass } from "@/components/ui/action-form";
 import { Badge, Card, CardContent, CardDescription, CardTitle, Input } from "@/components/ui/primitives";
 import { savePolicyAction } from "@/lib/actions-fase2b";
-import { ADJUSTMENT_INDEX, AMORTIZATION } from "@/lib/format";
+import { ADJUSTMENT_INDEX, ADJUSTMENT_NOTICE, AMORTIZATION } from "@/lib/format";
 import { api, can, getMe } from "@/lib/session";
 import type { ContractPolicy } from "@/lib/types";
 
@@ -116,6 +116,7 @@ export default async function PoliticaContratosPage() {
                       </option>
                     ))}
                   </select>
+                  <p className="text-muted-foreground text-xs">{ADJUSTMENT_NOTICE}</p>
                 </Field>
               </div>
             </section>

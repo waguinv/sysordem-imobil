@@ -109,6 +109,7 @@ def build_document(db: Session, c: SalesContract, company_signer: str) -> tuple[
     return render(
         ContractDoc(
             company_name=tenant.name,
+            company_document=tenant.document,
             number=c.number,
             version=c.current_version,
             customer_name=customer.name,

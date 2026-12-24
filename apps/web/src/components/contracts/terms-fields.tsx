@@ -1,15 +1,10 @@
 import { Field, selectClass } from "@/components/ui/action-form";
 import { Input } from "@/components/ui/primitives";
-import { ADJUSTMENT_INDEX, AMORTIZATION, pct } from "@/lib/format";
+import { mesQueVem } from "@/lib/datas";
+import { ADJUSTMENT_INDEX, ADJUSTMENT_NOTICE, AMORTIZATION, pct } from "@/lib/format";
 import type { ContractPolicy, ContractTerms } from "@/lib/types";
 
 const br = (v: string | null | undefined) => (v == null ? "" : v.replace(".", ","));
-
-function defaultDue(): string {
-  const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  return d.toISOString().slice(0, 10);
-}
 
 /**
  * Condições do contrato. Os padrões e limites vêm da política da empresa; dentro deles, empresa e
@@ -96,7 +91,7 @@ export function TermsFields({
             id="first_due_date"
             name="first_due_date"
             type="date"
-            defaultValue={initial?.first_due_date ?? defaultDue()}
+            defaultValue={initial?.first_due_date ?? mesQueVem()}
           />
         </Field>
         {!compact && (
@@ -113,6 +108,7 @@ export function TermsFields({
                 </option>
               ))}
             </select>
+            <p className="text-muted-foreground text-xs">{ADJUSTMENT_NOTICE}</p>
           </Field>
         )}
         {compact ? null : overrideLate ? (
