@@ -71,5 +71,6 @@ def test_customer_document_can_be_fixed(client, world):
     # registra só o campo que mudou, sem o número
     assert next(e for e in ev if e["action"] == "customer.update")["data"] == {"fields": ["document"]}
     # mesma pessoa, mesmo CPF: salvar de novo não acusa repetido
-    assert client.patch(url, headers=h, json={"document": "52998224725", "reason": "conferido"}).status_code == 200
+    r = client.patch(url, headers=h, json={"document": "52998224725", "reason": "conferido"})
+    assert r.status_code == 200
     assert client.patch(url, headers=h, json={"name": None, "reason": "sem nome"}).status_code == 422
