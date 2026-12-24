@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { EditCustomer } from "@/components/customers/edit-customer";
 import { PortalInviteForm } from "@/components/portal/invite-card";
 import { ActionForm, Field } from "@/components/ui/action-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from "@/components/ui/primitives";
@@ -53,6 +54,7 @@ export default async function CompradoresPage({ searchParams }: { searchParams: 
                       </p>
                     </div>
                     <span className="text-muted-foreground text-xs">{maskDoc(c.document)}</span>
+                    {can(me, "customers:manage") && <EditCustomer c={c} />}
                   </li>
                 ))}
               </ul>

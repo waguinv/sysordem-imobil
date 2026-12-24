@@ -19,8 +19,6 @@ export type NavLink = {
   icon?: LucideIcon;
   /** permissão exigida (vinda de /api/v1/me); a API valida de novo no servidor */
   permission: string;
-  /** fase do roadmap em que a tela será entregue */
-  soon?: string;
   /** outras rotas que também destacam este item (ex.: telas de detalhe) */
   alsoActive?: string[];
 };
@@ -106,7 +104,7 @@ export const NAV: NavEntry[] = [
         href: "/app/configuracoes/recebimentos",
         permission: "settings:manage",
       },
-      { title: "Empresa", href: "/app/empresa", icon: Building2, permission: "tenant:view", soon: "Fase 5" },
+      { title: "Empresa", href: "/app/empresa", icon: Building2, permission: "tenant:view" },
     ],
   },
 ];

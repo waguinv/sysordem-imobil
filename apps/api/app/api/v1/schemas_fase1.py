@@ -1,6 +1,5 @@
 """DTOs da Fase 1. Dinheiro e área são Decimal (serializados como string no JSON)."""
 
-import re
 import uuid
 from datetime import datetime
 from decimal import Decimal
@@ -8,6 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
+from app.core.documents import normalize_document
 from app.services.lots import LotStatus
 
 Money = Annotated[Decimal, Field(ge=0, max_digits=14, decimal_places=2)]
@@ -31,12 +31,7 @@ class LandOwnerIn(BaseModel):
     @field_validator("document")
     @classmethod
     def _digits(cls, v: str | None) -> str | None:
-        if v is None or not v.strip():
-            return None
-        d = re.sub(r"\D", "", v)
-        if len(d) not in (11, 14):
-            raise ValueError("CPF (11 dígitos) ou CNPJ (14 dígitos)")
-        return d
+        return normalize_document(v)
 
 
 class LandOwnerUpdate(BaseModel):

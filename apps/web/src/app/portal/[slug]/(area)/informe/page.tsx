@@ -1,3 +1,4 @@
+import { diaBR } from "@/lib/datas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/ui/print-button";
@@ -19,7 +20,7 @@ export default async function PortalStatementPage({
   const { ano } = await searchParams;
   const year = ano && /^\d{4}$/.test(ano) ? ano : "";
   const s = await portalApi<PortalStatement>(slug, `/statement${year ? `?year=${year}` : ""}`);
-  const thisYear = new Date().getFullYear();
+  const thisYear = Number(diaBR().slice(0, 4));
   const years = [thisYear, thisYear - 1, thisYear - 2, thisYear - 3];
 
   return (

@@ -1,6 +1,5 @@
 """Configurações → Recebimentos: conta Asaas da empresa e CNPJ da empresa."""
 
-import re
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -8,6 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.auth.deps import AuthContext, require
 from app.auth.rbac import Perm
+from app.core.documents import normalize_document
 from app.services import audit
 from app.services import payment_accounts as svc
 
@@ -43,9 +43,9 @@ class CompanyDocumentIn(BaseModel):
     @field_validator("document")
     @classmethod
     def _digits(cls, v: str) -> str:
-        d = re.sub(r"\D", "", v)
-        if len(d) not in (11, 14):
-            raise ValueError("CNPJ (14 dígitos) ou CPF (11 dígitos)")
+        d = normalize_document(v)
+        if d is None:
+            raise ValueError("Informe o CNPJ da empresa")
         return d
 
 

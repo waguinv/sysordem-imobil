@@ -1,3 +1,4 @@
+import { emDias } from "@/lib/datas";
 import { HandCoins } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,12 +25,6 @@ const TABS: { key: ParticipationKind; label: string; who: string }[] = [
   { key: "comissao", label: "Comissões de corretores", who: "Corretor" },
   { key: "proprietario", label: "Repasses ao proprietário da área", who: "Proprietário" },
 ];
-
-function inDays(n: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
-}
 
 export default async function ComissoesPage({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
   const me = await getMe();
@@ -130,7 +125,7 @@ export default async function ComissoesPage({ searchParams }: { searchParams: Pr
                           <Input
                             name="due_date"
                             type="date"
-                            defaultValue={inDays(7)}
+                            defaultValue={emDias(7)}
                             aria-label="Vencimento"
                             className="w-40"
                           />

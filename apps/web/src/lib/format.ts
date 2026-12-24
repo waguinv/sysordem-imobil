@@ -1,6 +1,8 @@
 /* Formatação para exibição. Valores monetários chegam da API como string decimal exata;
    a conversão para número acontece só aqui, para exibir — nunca para calcular. */
 
+import { diaBR, FUSO } from "@/lib/datas";
+
 const brlFmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const numFmt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
 
@@ -13,7 +15,7 @@ export function m2(value: string | null | undefined): string {
 }
 
 export function dateTime(iso: string): string {
-  return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: FUSO });
 }
 
 /** Aceita "150.000,50", "150000,50" ou "150000.50" e devolve "150000.50" (string, sem float). */
@@ -64,6 +66,13 @@ export function timeLeft(iso: string, now: Date = new Date()): string {
   return `em ${Math.max(1, Math.floor(ms / 60_000))} min`;
 }
 
+/** CPF ou CNPJ com pontuação. */
+export function formatDoc(d: string): string {
+  if (d.length === 11) return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
+  if (d.length === 14) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+  return d;
+}
+
 /** Mostra só o tipo e os 3 últimos dígitos do CPF/CNPJ (minimização de dados na tela). */
 export function maskDoc(d: string | null): string {
   if (!d) return "—";
@@ -80,6 +89,10 @@ export const CONTRACT_STATUS: Record<
   distratado: { label: "Distratado", badge: "muted" },
 };
 
+/** Aviso onde se escolhe o índice: o reajuste ainda não é calculado (DECISOES_PENDENTES, item 21). */
+export const ADJUSTMENT_NOTICE =
+  "O índice fica registrado no contrato, mas o sistema ainda não reajusta as parcelas.";
+
 export const ADJUSTMENT_INDEX: Record<string, string> = {
   nenhum: "Sem correção",
   IPCA: "IPCA",
@@ -93,7 +106,8 @@ export function pct(value: string): string {
 
 export function dateBR(iso: string | null): string {
   if (!iso) return "—";
-  const [y, m, d] = iso.slice(0, 10).split("-");
+  // com hora ("2026-12-24T01:00:00Z") o dia é o do Brasil; sem hora, já é data civil
+  const [y, m, d] = (iso.includes("T") ? diaBR(new Date(iso)) : iso.slice(0, 10)).split("-");
   return `${d}/${m}/${y}`;
 }
 

@@ -30,7 +30,8 @@ terceiros atrasar, as etapas seguintes andam junto.
 | **Feito em 22/12** | Cadastro público fechado na produção (`sha-ce5790b`), só com código de convite | Claude |
 | **Feito em 22/12** | Rascunho dos termos de uso e da política de privacidade no ar (TEXTOS_JURIDICOS.md) | Claude |
 | 05/01 | Informar razão social, CNPJ, cidade, contato e prazos de guarda dos dados | Responsável |
-| 05/01 | Aviso de versão no sistema (`/versao.json`): pronto, falta publicar | Claude |
+| **Feito em 23/12** | Aviso de versão no sistema (`/versao.json`) | Claude |
+| 30/12 | Informar os contratos em andamento da loteadora piloto: quantos, formato e se usam IPCA ou IGP-M | Responsável |
 | 07/01 | Trocar o endereço do botão Suporte, que hoje é só um exemplo | Claude |
 | 07/01 | Código em cada tela e suporte ligado à Central SysOrdem (a sigla de 3 letras é do responsável) | Claude |
 | 08/01 | Revisar a autorrevisão de segurança: baixar o que já foi resolvido e tratar o que sobrou | Claude |
@@ -38,7 +39,7 @@ terceiros atrasar, as etapas seguintes andam junto.
 ## Etapa 3: Ensaio geral no staging (04 a 11/01)
 | Meta | Tarefa | Quem |
 |---|---|---|
-| 06/01 | Ciclo completo: empreendimento, lote, reserva, contrato, boleto, baixa, comissão, renegociação e distrato | Claude |
+| **Feito em 23/12** (ENSAIO_GERAL.md) | Ciclo completo: empreendimento, lote, reserva, contrato, boleto, baixa, comissão, renegociação e distrato | Claude |
 | 08/01 | Usar o sistema no celular e no computador e anotar o que incomoda | Responsável |
 | 08/01 | Confirmar que o SysOrdem Saúde ignora os pagamentos do Imobil (mesma conta Asaas) | Claude e responsável |
 | 08/01 | Aprovar preços dos planos, multa, juros, comissão e regra de distrato | Responsável |

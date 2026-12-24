@@ -1,6 +1,5 @@
 """Fase 2c: CRM (leads e atividades) e propostas, com escopo por corretor."""
 
-import re
 import uuid
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -15,6 +14,7 @@ from app.auth.deps import AuthContext, require
 from app.auth.rbac import Perm, can
 from app.auth.scope import Scope, check_customer, resolve_broker, scope_for
 from app.core.config import get_settings
+from app.core.documents import normalize_document
 from app.models import Block, Broker, Customer, Development, Lead, LeadActivity, Lot, Proposal, User
 from app.services import audit
 from app.services import proposals as svc
@@ -38,15 +38,6 @@ STATUS_LABEL = {
     "convertido": "Convertido",
     "perdido": "Perdido",
 }
-
-
-def _digits_doc(v: str | None) -> str | None:
-    if v is None or not v.strip():
-        return None
-    d = re.sub(r"\D", "", v)
-    if len(d) not in (11, 14):
-        raise ValueError("CPF (11 dígitos) ou CNPJ (14 dígitos)")
-    return d
 
 
 def _404(what: str) -> HTTPException:
@@ -127,7 +118,7 @@ class ConvertIn(BaseModel):
     city: str | None = Field(default=None, max_length=120)
     state: str | None = Field(default=None, min_length=2, max_length=2)
 
-    _doc = field_validator("document")(classmethod(lambda cls, v: _digits_doc(v)))
+    _doc = field_validator("document")(classmethod(lambda cls, v: normalize_document(v)))
 
 
 # ─────────────────────────── DTOs: propostas ───────────────────────────

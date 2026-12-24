@@ -24,6 +24,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, aliased
 
+from app.core.clock import business_date
 from app.models import (
     BankAccount,
     BankStatement,
@@ -207,7 +208,7 @@ def import_statement(
     )
     if prev is not None:
         raise ReconciliationError(
-            f"Este arquivo já foi importado nesta conta em {prev.created_at.date().strftime('%d/%m/%Y')}"
+            f"Este arquivo já foi importado nesta conta em {business_date(prev.created_at):%d/%m/%Y}"
         )
     parsed = parse(content)
     st = BankStatement(

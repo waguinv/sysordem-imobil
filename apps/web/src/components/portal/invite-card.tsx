@@ -1,5 +1,6 @@
 "use client";
 
+import { dateTime } from "@/lib/format";
 import { Loader2 } from "lucide-react";
 import { useActionState } from "react";
 import { Field, selectClass } from "@/components/ui/action-form";
@@ -40,10 +41,7 @@ export function PortalInviteForm({
           <p className="font-mono text-xs break-all select-all">{state.link}</p>
           <CopyButton text={state.link} label="Copiar link" />
           {state.expires && (
-            <p className="text-muted-foreground text-xs">
-              Vale até{" "}
-              {new Date(state.expires).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}.
-            </p>
+            <p className="text-muted-foreground text-xs">Vale até {dateTime(state.expires)}.</p>
           )}
         </div>
       )}

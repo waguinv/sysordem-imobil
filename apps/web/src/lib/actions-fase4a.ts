@@ -148,6 +148,7 @@ export async function saveCompanyDocumentAction(_p: FormState, f: FormData): Pro
     await api("/settings/company-document", { method: "PUT", body: JSON.stringify({ document }) });
     revalidatePath("/app/configuracoes/recebimentos");
     revalidatePath("/app/configuracoes/assinatura");
+    revalidatePath("/app/empresa");
     return { ok: "CNPJ salvo" };
   });
 }

@@ -14,7 +14,7 @@ export type Me = {
   role: string;
   role_label: string;
   permissions: string[];
-  tenant: { id: string; slug: string; name: string };
+  tenant: { id: string; slug: string; name: string; document: string | null };
   mfa_enabled: boolean;
   /** perfis críticos (proprietário, administrador, financeiro) */
   mfa_recommended: boolean;
@@ -57,7 +57,12 @@ async function errorMessage(res: Response): Promise<string> {
     if (typeof body.detail === "string") return body.detail;
     if (Array.isArray(body.detail)) {
       return body.detail
-        .map((d: { loc?: unknown[]; msg?: string }) => `${String(d.loc?.at(-1) ?? "")}: ${d.msg ?? ""}`)
+        .map((d: { loc?: unknown[]; msg?: string }) =>
+          // mensagem escrita por nós (ex.: CPF inválido) já se explica; as demais levam o nome do campo
+          d.msg?.startsWith("Value error, ")
+            ? d.msg.slice("Value error, ".length)
+            : `${String(d.loc?.at(-1) ?? "")}: ${d.msg ?? ""}`,
+        )
         .join("; ");
     }
   } catch {

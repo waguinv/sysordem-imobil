@@ -51,7 +51,6 @@ function LinkItem({
         />
       )}
       <span className="flex-1 truncate">{item.title}</span>
-      {item.soon && <span className="text-brand-muted/70 text-[10px] font-normal">{item.soon}</span>}
     </Link>
   );
 }

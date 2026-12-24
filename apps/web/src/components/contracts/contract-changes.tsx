@@ -1,3 +1,4 @@
+import { emDias } from "@/lib/datas";
 import { RefreshCcw, Undo2 } from "lucide-react";
 import Link from "next/link";
 import { ActionForm, Field, selectClass } from "@/components/ui/action-form";
@@ -13,12 +14,6 @@ import type {
   Rescission,
   RescissionQuote,
 } from "@/lib/types";
-
-function inDays(n: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
-}
 
 /** Renegociação (saldo em aberto → novo cronograma) e distrato do contrato assinado. */
 export async function ContractChanges({ c, me, policy }: { c: Contract; me: Me; policy: ContractPolicy }) {
@@ -154,7 +149,7 @@ export async function ContractChanges({ c, me, policy }: { c: Contract; me: Me; 
                         id="rn-first"
                         name="first_due_date"
                         type="date"
-                        defaultValue={inDays(30)}
+                        defaultValue={emDias(30)}
                         required
                       />
                     </Field>
@@ -222,7 +217,7 @@ export async function ContractChanges({ c, me, policy }: { c: Contract; me: Me; 
                       <Input id="rs-pct" name="retention_pct" inputMode="decimal" defaultValue="10" />
                     </Field>
                     <Field label="Vencimento da devolução" htmlFor="rs-due">
-                      <Input id="rs-due" name="refund_due_date" type="date" defaultValue={inDays(30)} />
+                      <Input id="rs-due" name="refund_due_date" type="date" defaultValue={emDias(30)} />
                     </Field>
                   </div>
                   <Field label="Motivo" htmlFor="rs-reason">
