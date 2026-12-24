@@ -19,16 +19,19 @@ feito fora do sistema.
 - Corretor e perfil de leitura barrados no que não podem ver ou alterar.
 - As 23 telas prontas do menu abrem. Sem estouro lateral nas 6 medidas em largura de celular.
 
-## Para corrigir antes do piloto
-| # | Problema | Efeito |
+## Problemas encontrados
+| # | Problema | Situação |
 |---|---|---|
-| 1 | Contrato com 1ª parcela no passado é recusado, e não há importação | A loteadora não consegue cadastrar os contratos que já tem em andamento |
-| 2 | Horas aparecem 3 h adiantadas nas telas (usa o relógio do servidor) | Assinatura, cobrança e histórico com hora errada; perto da meia-noite, também o dia |
-| 3 | CPF e CNPJ inválidos são aceitos (testado com CPF; mesma checagem no CNPJ) | O erro só aparece ao emitir o boleto |
-| 4 | O contrato permite escolher IPCA, IGP-M ou INCC sem avisar ali que a correção não é aplicada | A loteadora pode contar com um reajuste que não acontece |
-| 5 | O contrato em PDF não traz o CNPJ da loteadora | Documento incompleto |
-| 6 | Tela "Empresa" do menu mostra "Em construção" e fala em fase do roadmap | Passa impressão de sistema inacabado |
-| 7 | Botão Suporte abre um endereço de exemplo | O pedido de suporte não chega a ninguém |
+| 1 | Contrato com 1ª parcela no passado é recusado, e não há importação: a loteadora não consegue cadastrar os contratos em andamento | **Aberto**: depende de quantos são e em que formato |
+| 2 | Horas apareciam 3 h adiantadas nas telas | Corrigido: sempre no horário de Brasília |
+| 3 | CPF e CNPJ inválidos eram aceitos | Corrigido: confere os dígitos em compradores, corretores, proprietários e empresa |
+| 4 | O contrato permitia escolher IPCA, IGP-M ou INCC sem avisar que a correção não é aplicada | Aviso no contrato e na política. **O reajuste continua por fazer** |
+| 5 | O contrato em PDF não trazia o CNPJ da loteadora | Corrigido, quando o CNPJ está cadastrado |
+| 6 | A tela "Empresa" mostrava "Em construção" | Corrigido: nome, identificador, CNPJ e atalhos |
+| 7 | O botão Suporte abre um endereço de exemplo | **Aberto**: depende do contato |
+| 8 | Não havia tela para corrigir o cadastro do comprador, e CPF e e-mail são exigidos para cobrar e assinar | Corrigido: Editar na lista de compradores |
+
+Limite conhecido: CNPJ com letras, usado em empresas novas desde julho de 2026, ainda não é aceito.
 
 ## Regras para o responsável decidir
 - No distrato, a comissão ainda não paga ao corretor continua devida? Hoje continua (decisão 26).
