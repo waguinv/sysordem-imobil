@@ -130,7 +130,9 @@ Em cada environment:
 3. migrations (`migrate`, com o papel dono);
 4. troca `api` e `web`;
 5. espera `/ready` (API + banco + migrations) e `/healthz` (web) por até 90 s;
-6. ok → registra em `.deploy/current_tag`, `previous_tag` e `history.log`;
+6. ok → registra em `.deploy/current_tag`, `previous_tag` e `history.log`, e apaga as imagens antigas
+   (`deploy/limpar_versoes.sh`: guarda a versão no ar e a anterior de **cada** ambiente, porque homologação e
+   produção usam as mesmas imagens; `--ver` só mostra o que apagaria);
    falhou → mostra os logs e **volta sozinho** para a versão anterior.
 
 ## Rollback
