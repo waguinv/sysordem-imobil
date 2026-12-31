@@ -73,6 +73,8 @@ if healthy; then
   python3 deploy/gerar_versao.py "$TAG" "$STATE/web/versao.json" "$CURRENT" || log "aviso: versao.json não atualizado"
   log "ok: $TAG no ar"
   docker image prune -f >/dev/null || true
+  # guarda a versão no ar e a anterior de cada ambiente; falha aqui não derruba um deploy que deu certo
+  deploy/limpar_versoes.sh || log "aviso: versões antigas não foram apagadas"
   exit 0
 fi
 

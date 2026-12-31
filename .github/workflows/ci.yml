@@ -81,6 +81,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Scripts de shell
         run: shellcheck deploy/*.sh docker/db/init/*.sh
+      - name: Ensaio da limpeza de versões antigas no servidor
+        run: deploy/ensaiar_limpeza.sh
       - name: Compose (dev, perfil assinatura e deploy)
         run: |
           docker compose --env-file .env.example config -q
